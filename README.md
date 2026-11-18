@@ -47,3 +47,27 @@ We expect certain combinations, such as wet roads at night on particular road ty
 2. **Account for common conditions.** Use lift alongside support and confidence to assess whether the association exceeds what we would expect from the overall frequency of the severity level.
 3. **Inspect anomalies and clusters.** Manually review the top *k* flagged zones and check whether each cluster has a coherent, interpretable profile.
 4. **Check stability across years.** Where possible, split the data by year and test whether the same rules hold across time periods. Treat rules that disappear in a different split as less reliable.
+## Part 3: Clustering, anomaly check and independent validation
+
+**Notebook:** `clustering_validation.ipynb`
+**Inputs (repo root):** `accidents_cleaned.zip`, `holdout_validation.csv`
+**Outputs:** figures and CSVs are written to `part3_outputs/`
+
+### What it does
+1. **Independent validation of the association rules:** permutation test (V1), road-type missingness strata (V2), the 12AM / hour-0 check (V3), and bin-edge sensitivity (V4).
+2. **Clustering A:** zone profiles, Ward hierarchical vs K-Means, k chosen by silhouette.
+3. **Clustering B:** k-modes on accident-level categorical data (fitted on a 40,000-accident sample, applied to all rows).
+4. **Anomaly check:** zones with more severe accidents than similar zones (binomial test with Benjamini-Hochberg correction).
+
+### How to run
+```
+pip install -r requirements.txt
+jupyter notebook clustering_validation.ipynb
+```
+Run all cells from the top. It takes about 2 minutes. The random seed is fixed (42).
+
+### Notes
+- Clusters use context features only. Severity is never a clustering input.
+- Severity is measured given that an accident occurred. There is no exposure data, so results are not a measure of how dangerous a place is to drive in.
+- Thresholds are our own choices and are logged in the notebook and in `DECISIONS.md`.
+- Drafted with AI assistance (Claude); reviewed and understood by the part 3 owner.

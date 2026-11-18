@@ -1,0 +1,17 @@
+Item,Value
+V1: rules with lift>=1.5,42
+"V1: of those, family-wise p<0.05",42
+V1: part 2 'Stable' rules with family-wise p<0.05 (of 11),11
+V2: 'Stable' rules holding (lift>=1.5) in BOTH road-type strata (of 11),10
+V3: overnight lift 2020-22 / 2023-25 (part 2 def.),2.97 / 0.91
+V3: overnight lift 2020-22 / 2023-25 (hour 0 removed),2.99 / 0.74
+A: zones clustered,78
+A: chosen k,3
+A: best Ward / K-Means silhouette at chosen k,0.37 / 0.17
+A: Ward vs K-Means ARI at chosen k,0.06
+A: resampling stability (mean ARI),0.91
+A: highest / lowest cluster severe rate,2.46x
+B: k-modes chosen k,3
+B: highest / lowest cluster severe rate,2.2x
+Anomaly: zones flagged vs peers,12
+Anomaly: zones flagged vs overall rate,13
