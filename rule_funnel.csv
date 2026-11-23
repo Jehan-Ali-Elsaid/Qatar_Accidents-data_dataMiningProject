@@ -1,0 +1,6 @@
+Step,Rules left
+Context rules mined,141
+Lift >= 1.5,42
+... and q_BH < 0.01,42
+... and adds value over sub-rules,27
+... and stable across years,11
